@@ -9,4 +9,15 @@ class Student extends Model
 {
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
+
+
+    protected $fillable = [
+
+        'first_name',
+        'last_name',
+        'gender',
+        'email',
+        'phone_number',
+        'class_name'
+    ];
 }

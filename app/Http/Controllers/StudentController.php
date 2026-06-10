@@ -13,15 +13,10 @@ class StudentController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $data = Student::all();
+        return response()->json([
+            'data' => $data
+        ]);
     }
 
     /**
@@ -29,7 +24,10 @@ class StudentController extends Controller
      */
     public function store(StoreStudentRequest $request)
     {
-        //
+        $data = Student::create($request->validated());
+        return response()->json([
+            'data' => $data
+        ]);
     }
 
     /**
@@ -37,23 +35,21 @@ class StudentController extends Controller
      */
     public function show(Student $student)
     {
-        //
+        return response()->json([
+            'data' => $student
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Student $student)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(UpdateStudentRequest $request, Student $student)
     {
-        //
+        $student->update($request->validated());
+        return response()->json([
+            'data' => $student
+        ]);
     }
 
     /**
@@ -61,6 +57,9 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
-        //
+        $student->delete();
+        return response()->json([
+            'data' => $student
+        ]);
     }
 }
