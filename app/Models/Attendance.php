@@ -9,4 +9,14 @@ class Attendance extends Model
 {
     /** @use HasFactory<\Database\Factories\AttendanceFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'student_id',
+        'attendance_date',
+        'status'
+    ];
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
 }

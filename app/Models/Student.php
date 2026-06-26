@@ -10,14 +10,22 @@ class Student extends Model
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
 
+    protected $primaryKey = 'StudentID';
+    public $incrementing = false;
+    protected $keyType = 'String';
+
 
     protected $fillable = [
 
-        'first_name',
-        'last_name',
-        'gender',
-        'email',
-        'phone_number',
-        'class_name'
+        'StudentID',
+        'StudentName',
+        'Roll',
+        'Section',
+        'Status',
+
     ];
+    public function attendance()
+    {
+        return $this->hasMany(Attendance::class);
+    }
 }

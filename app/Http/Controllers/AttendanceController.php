@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAttendanceRequest;
 use App\Http\Requests\UpdateAttendanceRequest;
 use App\Models\Attendance;
+use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
 {
@@ -62,5 +63,27 @@ class AttendanceController extends Controller
     public function destroy(Attendance $attendance)
     {
         //
+    }
+
+
+
+    public function markAttendance(Request $request)
+    {
+        $request->validate([
+            'student_id' => 'required',
+            'attendance_date' => 'required|date',
+            'status' => 'required'
+        ]);
+
+        $attendance = Attendance::create([
+            'student_id' => $request->student_id,
+            'attendance_date' => $request->attendance_date,
+            'status' => $request->status
+        ]);
+
+        return response()->json([
+            'message' => 'Attendance Marked',
+            'data' => $attendance
+        ]);
     }
 }

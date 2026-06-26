@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
@@ -13,53 +14,58 @@ class StudentController extends Controller
      */
     public function index()
     {
-        $data = Student::all();
-        return response()->json([
-            'data' => $data
-        ]);
+        $students = Student::all();
+        return view('students.index', compact('students'));
     }
 
     /**
-     * Store a newly created resource in storage.
+     *
      */
-    public function store(StoreStudentRequest $request)
+    public function create()
     {
-        $data = Student::create($request->validated());
-        return response()->json([
-            'data' => $data
-        ]);
+        return view('students.create');
     }
 
     /**
-     * Display the specified resource.
+     *Store a newly created resource in storage.
      */
-    public function show(Student $student)
+    public function store(Request $request)
     {
-        return response()->json([
-            'data' => $student
+        $request->validate([
+            'StudentID' => 'required|unique:students',
+            'StudentName' => 'required',
+            'Roll' => 'required',
+            'Section' => 'required',
+            'Status' => 'required',
         ]);
+        Student::create($request->all());
+        return redirect()->route('students.index')->with('success', 'Student added successfully!');
+    }
+
+
+    public function edit($id)
+    {
+        $student = Student::findOrFail($id);
+        return view('students.edit', compact('student'));
     }
 
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateStudentRequest $request, Student $student)
+    public function update(Request $request, $id)
     {
-        $student->update($request->validated());
-        return response()->json([
-            'data' => $student
-        ]);
+        $student = Student::findOrFail($id);
+        $student->update($request->all());
+        return redirect()->route('students.index')->with('success', 'Student updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Student $student)
+    public function destroy($id)
     {
-        $student->delete();
-        return response()->json([
-            'data' => $student
-        ]);
+        Student::findOrFail($id)->delete();
+        return redirect()->route('students.index')->with('success', 'Student deleted successfully!');
     }
 }
